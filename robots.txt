@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+Disallow: /includes/
+Disallow: /admin.html
+
+Sitemap: https://www.lamodesabrina.fr/sitemap.xml

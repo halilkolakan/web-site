@@ -1,0 +1,47 @@
+{
+  "project": {
+    "name": "La Mode Sabrina",
+    "version": "1.0.0",
+    "description": "Çok dilli moda/tekstil ürün web sitesi",
+    "languages": ["fr", "en", "pt"],
+    "author": "Sabrina Mode",
+    "created": "2024"
+  },
+  "structure": {
+    "root": [
+      "index.html - Ana sayfa",
+      "README.md - Proje belgeleri",
+      "CUSTOMIZATION_GUIDE.md - Özelleştirme rehberi",
+      "project.json - Proje bilgileri"
+    ],
+    "assets": {
+      "css": ["style.css - Global stil"],
+      "js": [
+        "language-switcher.js - Dil değiştirme",
+        "main.js - Ana işlevsellik"
+      ],
+      "images": ["product-placeholder.svg - Ürün resim şablonu"],
+      "fonts": []
+    },
+    "languages": {
+      "fr": ["index.html", "contact.html", "produits/ (klasör)"],
+      "en": ["index.html", "contact.html", "products/ (klasör)"],
+      "pt": ["index.html", "contact.html", "produtos/ (klasör)"]
+    }
+  },
+  "features": [
+    "Çok dilli destek (FR, EN, PT)",
+    "Responsive tasarım",
+    "Ürün kataloğu",
+    "İletişim formu",
+    "localStorage desteği",
+    "Smooth scroll",
+    "Modern UI"
+  ],
+  "configuration": {
+    "defaultLanguage": "fr",
+    "storageKey": "language",
+    "productCount": 4,
+    "supportedLanguages": 3
+  }
+}

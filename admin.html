@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="description" content="La Mode Sabrina - espace d’administration des produits">
+    <meta name="robots" content="noindex, nofollow">
+    <title>La Mode Sabrina • Espace Admin</title>
+    <link rel="icon" type="image/jpeg" href="img/logo-2.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Lato:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+</head>
+<body class="admin-body">
+    <header class="admin-header-shell">
+        <div class="container admin-topbar">
+            <div>
+                <span class="admin-kicker">La Mode Sabrina</span>
+                <h1>Espace d’administration</h1>
+                <p>Ajoutez, modifiez ou supprimez vos produits en toute simplicité.</p>
+            </div>
+            <div class="admin-top-actions">
+                <button type="button" id="admin-logout-btn" class="admin-secondary-btn" hidden>Déconnexion</button>
+                <a class="admin-back-link" href="index.html">Retour au site</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <section class="container admin-auth-shell" id="admin-auth-screen">
+            <article class="admin-panel-card admin-auth-card">
+                <div class="admin-section-head">
+                    <h2>Connexion sécurisée</h2>
+                    <p>Seules les personnes autorisées peuvent accéder au panneau.</p>
+                </div>
+
+                <form id="admin-login-form" class="admin-form admin-login-form">
+                    <div class="admin-field">
+                        <label for="admin-username">Nom d’utilisateur</label>
+                        <input type="text" id="admin-username" value="admin" autocomplete="username" required>
+                    </div>
+                    <div class="admin-field">
+                        <label for="admin-password">Mot de passe</label>
+                        <input type="password" id="admin-password" autocomplete="current-password" required>
+                    </div>
+                    <div class="admin-form-actions">
+                        <button type="submit" class="admin-primary-btn">Se connecter</button>
+                    </div>
+                    <p id="admin-login-message" class="admin-info-text">Le panneau est verrouillé pour des raisons de sécurité. Identifiant : admin</p>
+                    <p class="admin-info-text">Les produits enregistrés ici sont visibles immédiatement par tous les visiteurs du site, sur n’importe quel appareil.</p>
+                </form>
+            </article>
+        </section>
+
+        <section class="container admin-layout" id="admin-app" hidden>
+            <article class="admin-panel-card admin-span-all">
+                <div class="admin-section-head">
+                    <h2>Catégories</h2>
+                    <p>Ajoutez, renommez ou supprimez les catégories utilisées par vos produits.</p>
+                </div>
+
+                <div id="admin-category-list" class="admin-category-list"></div>
+
+                <form id="admin-category-form" class="admin-form-grid admin-category-form">
+                    <input type="hidden" id="category-edit-key" value="">
+                    <div class="admin-field">
+                        <label for="category-new-key">Identifiant (unique, sans espace)</label>
+                        <input type="text" id="category-new-key" placeholder="ex : sport" pattern="[a-z][a-z0-9-]{1,29}" required>
+                    </div>
+                    <div class="admin-field">
+                        <label for="category-new-fr">Nom (Français)</label>
+                        <input type="text" id="category-new-fr" placeholder="ex : Sport" required>
+                    </div>
+                    <div class="admin-field">
+                        <label for="category-new-en">Nom (Anglais)</label>
+                        <input type="text" id="category-new-en" placeholder="e.g. Sport" required>
+                    </div>
+                    <div class="admin-field">
+                        <label for="category-new-pt">Nom (Portugais)</label>
+                        <input type="text" id="category-new-pt" placeholder="ex : Desporto" required>
+                    </div>
+                    <div class="admin-form-actions admin-field-full">
+                        <button type="submit" id="category-submit-btn" class="admin-secondary-btn">Ajouter la catégorie</button>
+                        <button type="button" id="category-cancel-btn" class="admin-secondary-btn" hidden>Annuler la modification</button>
+                    </div>
+                    <p id="admin-category-message" class="admin-info-text admin-field-full"></p>
+                </form>
+            </article>
+
+            <article class="admin-panel-card">
+                <div class="admin-section-head">
+                    <h2>Fiche produit</h2>
+                    <p>Remplissez le formulaire puis enregistrez.</p>
+                </div>
+
+                <form id="admin-product-form" class="admin-form">
+                    <input type="hidden" id="product-id">
+
+                    <div class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="category-key">Catégorie</label>
+                            <select id="category-key" required></select>
+                        </div>
+
+                        <div class="admin-field">
+                            <label for="image-url">Chemin de l’image</label>
+                            <input type="text" id="image-url" placeholder="img/foto-9.jpeg ou https://...">
+                        </div>
+
+                        <div class="admin-field admin-field-full">
+                            <label for="product-image-file">Télécharger une image depuis l’ordinateur</label>
+                            <input type="file" id="product-image-file" accept="image/*">
+                            <small>Formats acceptés : JPG, PNG, WEBP (5 Mo max). L’image est envoyée sur le serveur et visible par tous.</small>
+                        </div>
+
+                        <div class="admin-field admin-field-full">
+                            <div id="image-preview" class="admin-image-preview">L’aperçu s’affichera ici</div>
+                        </div>
+
+                        <div class="admin-language-block">
+                            <h3>Contenu du produit en français</h3>
+                            <input type="text" id="name-fr" placeholder="Nom du produit" required>
+                            <textarea id="description-fr" rows="4" placeholder="Description du produit" required></textarea>
+                        </div>
+
+                        <div class="admin-language-block">
+                            <h3>Contenu du produit en anglais</h3>
+                            <input type="text" id="name-en" placeholder="Product name" required>
+                            <textarea id="description-en" rows="4" placeholder="Product description" required></textarea>
+                        </div>
+
+                        <div class="admin-language-block">
+                            <h3>Contenu du produit en portugais</h3>
+                            <input type="text" id="name-pt" placeholder="Nome do produto" required>
+                            <textarea id="description-pt" rows="4" placeholder="Descrição do produto" required></textarea>
+                        </div>
+                    </div>
+
+                    <div class="admin-form-actions">
+                        <button type="submit" class="admin-primary-btn">Enregistrer le produit</button>
+                        <button type="button" id="clear-form-btn" class="admin-secondary-btn">Vider le formulaire</button>
+                        <button type="button" id="reset-products-btn" class="admin-danger-btn">Restaurer les produits par défaut</button>
+                    </div>
+                </form>
+
+                <div class="admin-security-box">
+                    <div class="admin-section-head">
+                        <h2>Changer le mot de passe</h2>
+                        <p>Après la première connexion, choisissez un nouveau mot de passe plus fort.</p>
+                    </div>
+                    <form id="admin-password-form" class="admin-form-grid">
+                        <div class="admin-field">
+                            <label for="current-password">Mot de passe actuel</label>
+                            <input type="password" id="current-password" required>
+                        </div>
+                        <div class="admin-field">
+                            <label for="new-password">Nouveau mot de passe</label>
+                            <input type="password" id="new-password" required>
+                        </div>
+                        <div class="admin-field admin-field-full">
+                            <label for="confirm-password">Confirmer le nouveau mot de passe</label>
+                            <input type="password" id="confirm-password" required>
+                        </div>
+                        <div class="admin-form-actions admin-field-full">
+                            <button type="submit" class="admin-secondary-btn">Mettre à jour le mot de passe</button>
+                        </div>
+                        <p id="admin-password-message" class="admin-info-text admin-field-full"></p>
+                    </form>
+                </div>
+            </article>
+
+            <article class="admin-panel-card">
+                <div class="admin-section-head">
+                    <h2>Produits actuels</h2>
+                    <p>Vous pouvez les modifier ou les supprimer.</p>
+                </div>
+
+                <div id="admin-product-list" class="admin-product-list"></div>
+            </article>
+        </section>
+    </main>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/admin.js"></script>
+</body>
+</html>

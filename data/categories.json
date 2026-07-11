@@ -1,0 +1,42 @@
+[
+    {
+        "key": "women",
+        "labels": {
+            "fr": "Femmes",
+            "en": "Women",
+            "pt": "Mulheres"
+        }
+    },
+    {
+        "key": "men",
+        "labels": {
+            "fr": "Hommes",
+            "en": "Men",
+            "pt": "Homens"
+        }
+    },
+    {
+        "key": "kids",
+        "labels": {
+            "fr": "Enfants",
+            "en": "Kids",
+            "pt": "Crianças"
+        }
+    },
+    {
+        "key": "shoes",
+        "labels": {
+            "fr": "Chaussures",
+            "en": "Shoes",
+            "pt": "Sapatos"
+        }
+    },
+    {
+        "key": "bags",
+        "labels": {
+            "fr": "Sacs",
+            "en": "Bags",
+            "pt": "Bolsas"
+        }
+    }
+]

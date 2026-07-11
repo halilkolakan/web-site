@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0f0f1e">
+    <link rel="icon" type="image/jpeg" href="img/logo-2.jpg">
+    <title>Page introuvable - La Mode Sabrina</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Lato:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+
+    <style>
+        .error-page {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 2rem;
+            background: var(--bg-dark);
+            color: var(--text-light);
+        }
+        .error-page__code {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(4rem, 12vw, 8rem);
+            color: var(--gold);
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .error-page__title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.4rem, 4vw, 2rem);
+            margin-bottom: 1rem;
+        }
+        .error-page__text {
+            color: var(--text-muted);
+            max-width: 480px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+        .error-page__links {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 1.5rem;
+        }
+        .error-page__links a {
+            color: var(--gold-soft);
+            text-decoration: none;
+            font-size: 0.9rem;
+            letter-spacing: 0.05em;
+            border-bottom: 1px solid rgba(241, 219, 170, 0.35);
+            padding-bottom: 2px;
+        }
+        .error-page__links a:hover {
+            color: var(--gold);
+        }
+    </style>
+</head>
+<body>
+    <main class="error-page">
+        <div>
+            <p class="error-page__code">404</p>
+            <h1 class="error-page__title">Cette page n'existe pas</h1>
+            <p class="error-page__text">
+                Le lien que vous avez suivi semble incorrect ou la page a été déplacée.
+                Retournez à l'accueil pour découvrir nos collections.
+            </p>
+            <a class="cta-button" href="/index.html">Retour à l'accueil</a>
+            <div class="error-page__links">
+                <a href="/index.html">Français</a>
+                <a href="/en/index.html">English</a>
+                <a href="/pt/index.html">Português</a>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

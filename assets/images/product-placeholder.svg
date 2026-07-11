@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="300" viewBox="0 0 300 300">
+  <defs>
+    <style>
+      .bg { fill: #f0f0f0; }
+      .border { fill: none; stroke: #ddd; stroke-width: 2; }
+      .text { fill: #999; font-family: Arial, sans-serif; font-size: 18px; text-anchor: middle; }
+      .large-text { fill: #ccc; font-family: Arial, sans-serif; font-size: 64px; text-anchor: middle; }
+    </style>
+  </defs>
+  
+  <rect class="bg" width="300" height="300"/>
+  <rect class="border" x="1" y="1" width="298" height="298"/>
+  
+  <text class="large-text" x="150" y="140">🛍</text>
+  <text class="text" x="150" y="170">Product Image</text>
+  <text class="text" x="150" y="190" style="font-size: 12px;">300 x 300px</text>
+</svg>
